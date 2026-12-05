@@ -1,4 +1,4 @@
-# fpm-makefile (`fpm make`)
+# fpm-makefile (`fpm makefile`)
 
 An [fpm](https://fortran-lang.org) plugin that resolves your project's
 dependency graph and generates a standalone, portable **GNU Makefile**.
