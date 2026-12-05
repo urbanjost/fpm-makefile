@@ -32,13 +32,13 @@ Clone the repository and install the `fpm-make` plugin binary into a
 directory on your `PATH` (such as `~/.local/bin`):
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/urbanjost/fpm-makefile
 cd fpm-makefile
 fpm install --prefix ~/.local
 ```
 
-Once `fpm-make` is in your `PATH`, `fpm` automatically discovers it as
-the `fpm make` subcommand.
+Once `fpm-makefile` is in your `PATH`, `fpm` automatically discovers it as
+the `fpm makefile` subcommand.
 
 ---
 
@@ -48,7 +48,7 @@ From the root of any `fpm` project:
 
 ```bash
 # 1. Generate Makefile
-fpm make
+fpm makefile
 
 # 2. Build in parallel
 make -j 5
@@ -62,7 +62,7 @@ make test
 
 ---
 
-## CLI Options (`fpm make`)
+## CLI Options (`fpm makefile`)
 
 | Option | Description | Default |
 | :--- | :--- | :--- |
