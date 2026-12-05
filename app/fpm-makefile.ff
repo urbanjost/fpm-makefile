@@ -407,7 +407,7 @@ $!==============================================================================
       end do
       write(u, '(a)') ".PHONY: all deps run test install uninstall clean distclean help"
       write(u, '(a)') "all: deps" // all_targets
-      write(u, '(a)') achar(9) // '@echo "That's all folks!"'
+      write(u, '(a)') achar(9) // '@echo "That''s all folks!"'
       write(u, '(a)') ""
 ! Automatic dependency verification & fetching target
       write(u, '(a)') "deps:"
