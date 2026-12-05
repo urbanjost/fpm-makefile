@@ -1,0 +1,192 @@
+<h1 id="name">NAME</h1>
+<p><strong>fpm-make</strong> - generate a portable GNU Makefile from an
+fpm project</p>
+<h1 id="synopsis">SYNOPSIS</h1>
+<pre><code>fpm make [OPTIONS]
+fpm-make [OPTIONS]</code></pre>
+<h1 id="description">DESCRIPTION</h1>
+<p><strong>fpm-</strong><em>make</em> <em>is a Fortran Package Manager
+(</em><strong>fpm</strong><em>) plugin that parses an fpm.toml</em>
+manifest, resolves Fortran/C/C++ module dependencies, and exports a
+standalone, portable GNU Makefile.</p>
+<p>Exporting a Makefile allows projects to be built in environments
+where <strong>fpm</strong> <em>is</em> not installed (once dependencies
+are fetched), or to take advantage of standard Make capabilities such as
+parallel builds (<em>make</em> <strong>-j</strong><em>), keep-going
+builds across</em> multiple targets (<em>make</em>
+<strong>-k</strong><em>), custom install paths, and integration with
+system</em> packaging workflows.</p>
+<h1 id="options">OPTIONS</h1>
+<dl>
+<dt>****--profile** &lt;name&gt;**</dt>
+<dd>
+<p>Select the <strong>fpm</strong> <em>build profile ('debug'
+or</em></p>
+</dd>
+</dl>
+<!-- -->
+<dl>
+<dt>****--build-dir** &lt;dir&gt;**</dt>
+<dd>
+<p>Specify the root build output directory. Defaults to</p>
+</dd>
+</dl>
+<!-- -->
+<dl>
+<dt>****--compiler** &lt;cmd&gt;**</dt>
+<dd>
+<p>Specify the Fortran compiler command (e.g., gfortran, ifx,
+nvfortran). Defaults to $FPM_FC, then $FC, then 'gfortran'.</p>
+</dd>
+<dt>****--c-compiler** &lt;cmd&gt;**</dt>
+<dd>
+<p>Specify the C compiler command. Defaults to $FPM_CC or $CC.</p>
+</dd>
+<dt>****--cxx-compiler** &lt;cmd&gt;**</dt>
+<dd>
+<p>Specify the C++ compiler command. Defaults to $FPM_CXX or $CXX.</p>
+</dd>
+<dt>****--archiver** &lt;cmd&gt;**</dt>
+<dd>
+<p>Specify the static library archiver command. Defaults to $FPM_AR or
+$AR.</p>
+</dd>
+<dt>****--flag** &lt;flags&gt;**</dt>
+<dd>
+<p>Extra Fortran compiler flags to include in the generated rules. May
+be specified multiple times.</p>
+</dd>
+<dt>****--c-flag** &lt;flags&gt;**</dt>
+<dd>
+<p>Extra C compiler flags to include in the generated rules. May be
+specified multiple times.</p>
+</dd>
+<dt>****--cxx-flag** &lt;flags&gt;**</dt>
+<dd>
+<p>Extra C++ compiler flags to include in the generated rules. May be
+specified multiple times.</p>
+</dd>
+<dt>****--link-flag** &lt;flags&gt;**</dt>
+<dd>
+<p>Extra linker flags to include in the generated rules. May be
+specified multiple times.</p>
+</dd>
+<dt>****-o<strong><em>,</em> </strong>--output** &lt;file&gt;**</dt>
+<dd>
+<p>Write the generated Makefile to &lt;file&gt;. Defaults to</p>
+</dd>
+</dl>
+<!-- -->
+<dl>
+<dt>****--prefix** &lt;dir&gt;**</dt>
+<dd>
+<p>Set the default installation prefix (PREFIX) in the generated
+Makefile. Defaults to '$(HOME)/.local'.</p>
+</dd>
+<dt>****-h<strong><em>,</em> </strong>--help****</dt>
+<dd>
+<p>Display usage information and exit.</p>
+</dd>
+<dt>****-u<strong><em>,</em> </strong>--usage****</dt>
+<dd>
+<p>Display a summary table of command-line options and defaults, then
+exit.</p>
+</dd>
+<dt>****-v<strong><em>,</em> </strong>--version****</dt>
+<dd>
+<p>Display version information and exit.</p>
+</dd>
+</dl>
+<h1 id="generated-makefile-targets">GENERATED MAKEFILE TARGETS</h1>
+<dl>
+<dt><strong>all</strong></dt>
+<dd>
+<p>Build all libraries and non-test executables (default target).</p>
+</dd>
+<dt><strong>deps</strong></dt>
+<dd>
+<p>Verify that external dependency directories exist under DEPS_DIR, and
+attempt to fetch missing dependencies using</p>
+</dd>
+<dt><strong>run</strong></dt>
+<dd>
+<p>Build the project and run non-test
+<strong>executable</strong><em>(s). Use</em> TARGET=&lt;name&gt; to
+select a specific executable and ARGS="..." to pass runtime
+arguments.</p>
+</dd>
+<dt><strong>test</strong></dt>
+<dd>
+<p>Build and run the project's test suite. Use TESTS="..." to filter
+specific test executables and TEST_ARGS="..." to pass arguments to
+tests.</p>
+</dd>
+<dt><strong>install</strong></dt>
+<dd>
+<p>Install executables to BINDIR, libraries to LIBDIR, and module (.mod)
+files to INCDIR.</p>
+</dd>
+<dt><strong>uninstall</strong></dt>
+<dd>
+<p>Remove installed executables, libraries, and .mod files from
+PREFIX.</p>
+</dd>
+<dt><strong>clean</strong></dt>
+<dd>
+<p>Safely remove build artifacts in BUILD_DIR.</p>
+</dd>
+<dt><strong>distclean</strong></dt>
+<dd>
+<p>Run clean and remove fetched dependencies in DEPS_DIR.</p>
+</dd>
+<dt><strong>help</strong></dt>
+<dd>
+<p>Display a summary of available targets and configurable
+variables.</p>
+</dd>
+</dl>
+<h1 id="generated-makefile-variables">GENERATED MAKEFILE VARIABLES</h1>
+<p>FC, CC, CXX, AR</p>
+<pre><code>    Compiler and archiver commands (overridable via environment or make CLI).</code></pre>
+<p>EXTRA_FFLAGS, EXTRA_CFLAGS, EXTRA_CXXFLAGS, EXTRA_LDFLAGS</p>
+<pre><code>    Additional compile or link flags appended at Make invocation time.</code></pre>
+<h2 id="build_dir">BUILD_DIR</h2>
+<p>Root build output directory (default: build/&lt;compiler&gt;).</p>
+<h2 id="deps_dir">DEPS_DIR</h2>
+<p>External dependency directory (default: build/dependencies).</p>
+<h2 id="prefix">PREFIX</h2>
+<p>Base installation directory (default: $(HOME)/.local).</p>
+<p>BINDIR, LIBDIR, INCDIR</p>
+<pre><code>    Installation directories for binaries ($(PREFIX)/bin), libraries
+    ($(PREFIX)/lib), and Fortran .mod files ($(PREFIX)/include).</code></pre>
+<blockquote>
+<p>TARGET, ARGS</p>
+<pre><code>    Target executable name and runtime arguments for &#39;make run&#39;.</code></pre>
+<p>TESTS, TEST_ARGS</p>
+<pre><code>    Space-separated test filter list and runtime arguments for &#39;make
+    test&#39;.</code></pre>
+</blockquote>
+<h1 id="contributors">CONTRIBUTORS</h1>
+<ul>
+<li>Developed with coding and debugging assistance from Gemini
+(Google).</li>
+</ul>
+<!-- -->
+<pre><code>   Portions of this plugin were generated with assistance from Gemini (Google).</code></pre>
+<h1 id="examples">EXAMPLES</h1>
+<p>Generate a default debug Makefile and build in parallel:</p>
+<pre><code>    fpm make
+    make -j$(nproc)</code></pre>
+<p>Generate a release Makefile using Intel's ifx compiler:</p>
+<pre><code>    fpm make --profile release --compiler ifx -o Makefile.ifx
+    make -f Makefile.ifx</code></pre>
+<p>Keep building remaining programs even if some compiler-specific demos
+fail:</p>
+<pre><code>    make -k</code></pre>
+<p>Build and run a specific executable with arguments:</p>
+<pre><code>    make run TARGET=myprog ARGS=&quot;--verbose input.dat&quot;</code></pre>
+<p>Install binaries, libraries, and .mod files to a custom prefix:</p>
+<pre><code>    make install PREFIX=/usr/local</code></pre>
+<h1 id="see-also">SEE ALSO</h1>
+<p><strong>fpm</strong><em>(1),</em> <strong>make</strong><em>(1),</em>
+<strong>gfortran</strong><em>(1)</em></p>

@@ -1,7 +1,7 @@
 name = "fpm-makefile"
 version = "0.1.0"
 license = "MIT"
-author = "Your Name"
+author = "John S. Urban"
 description = "An fpm plugin to generate a Makefile for an fpm project"
 
 [dependencies]
@@ -10,4 +10,4 @@ fpm = { git = "https://github.com/fortran-lang/fpm.git" }
 [[executable]]
 name = "fpm-makefile"
 source-dir = "app"
-main = "main.f90"
+main = "fpm-makefile.f90"
